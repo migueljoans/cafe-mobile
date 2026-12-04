@@ -3,28 +3,30 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="color-scheme" content="light dark">
-  <meta name="theme-color" content="#6f4e37" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#4a3021" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#6f4e37">
   <title>Café Mobile</title>
   <!-- PWA: o manifest descreve o app (nome, ícone, cores) para o celular -->
   <link rel="manifest" href="manifest.json">
   <link rel="icon" href="icons/icon-192.png">
   <!-- iPhone não usa os ícones do manifest: precisa desta linha -->
   <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <!-- Aplica o tema salvo antes da tela aparecer (por isso fica aqui no topo, sem defer) -->
+  <script src="js/tema.js"></script>
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
 
   <header class="topo">
     <h1>☕ Café Mobile</h1>
-    <!-- Só aparece quando o navegador permite instalar (ver pwa.js) -->
-    <button id="btn-instalar" class="btn-instalar" hidden>Instalar</button>
+    <div class="topo-acoes">
+      <!-- Só aparece quando o navegador permite instalar (ver pwa.js) -->
+      <button id="btn-instalar" class="btn-instalar" hidden>Instalar</button>
+      <!-- Alterna entre tema claro e escuro (ver tema.js) -->
+      <button id="btn-tema" class="btn-tema" type="button" aria-label="Alternar tema claro/escuro">
+        <span class="icone"></span>
+      </button>
+    </div>
   </header>
-
-  <p id="status-offline" class="status-offline" role="status" hidden>
-    Sem internet. Você pode continuar usando o app.
-  </p>
 
   <main>
     <!-- ===== Tela 1: Cardápio ===== -->
@@ -77,7 +79,7 @@
         <input type="file" id="input-foto" accept="image/*" capture="environment">
       </label>
 
-      <h3 id="titulo-galeria">Galeria (0)</h3>
+      <h3>Galeria</h3>
       <div id="galeria" class="galeria"></div>
     </section>
   </main>
